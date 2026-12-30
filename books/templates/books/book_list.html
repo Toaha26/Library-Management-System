@@ -1,0 +1,43 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Book List</h1>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">Add Book</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Year</th>
+                    <th>Copies</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.publication_year }}</td>
+                    <td>{{ book.copies }}</td>
+                    <td>
+                        <a href="{% url 'book_update' book.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    
+                    <a href="{% url 'book_delete' book.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                    </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No books yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
